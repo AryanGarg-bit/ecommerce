@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventory Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="landing-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">Inventory<span class="accent">Pro</span></div>
+        <nav class="landing-nav">
+          <a href="index.html">Dashboard</a>
+          <a href="products.html">Products</a>
+          <a href="orders.html">Orders</a>
+          <a href="./inventory.html">Inventory</a>
+          <span id="navUserArea" class="user"></span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero landing-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1>Barcode Inventory System for Modern Teams</h1>
+            <p class="lead">Track stock in real-time, prevent stockouts, and streamline order fulfillment with a fast, reliable barcode-first workflow.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#">Download Inventory Software</a>
+              <a class="btn secondary" href="home.html">Open Dashboard</a>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="illustration-placeholder">
+              <div class="illus-inner">Screenshots Preview</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="features-main">
+      <div class="container">
+        <h2>Features in Inventory Pro</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Transaction-Safe Stock Updates</h3>
+            <p>Add or remove stock with SQL transactions and row-level locking to prevent overselling.</p>
+            <ul>
+              <li>SELECT ... FOR UPDATE row locking</li>
+              <li>Prevents negative stock and overselling</li>
+              <li>Safe under concurrent operations</li>
+              <li>Atomic commits for consistency</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <h3>Live Stock on Dashboard</h3>
+            <p>Frontend lists products from FastAPI and reloads after operations to show current stock.</p>
+            <ul>
+              <li>Fetches from <code>/products</code></li>
+              <li>Displays SKU, name, price, stock</li>
+              <li>Reloads to reflect latest values</li>
+              <li>Clean HTML + CSS UI</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <h3>Stock Event Audit Trail</h3>
+            <p>Every stock change is logged with before/after, reason, actor, and timestamp.</p>
+            <ul>
+              <li><code>stock_events</code> history table</li>
+              <li>Before and after quantities</li>
+              <li>Reason and actor recorded</li>
+              <li>Full transparency and traceability</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <h3>Supabase PostgreSQL Integration</h3>
+            <p>Connects to a cloud PostgreSQL database via Supabase for scale and security.</p>
+            <ul>
+              <li>Configured through <code>DATABASE_URL</code></li>
+              <li>Tables: <code>products</code>, <code>stock_events</code></li>
+              <li>Secure, remote access</li>
+              <li>Cloud-ready scalability</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-secondary">
+      <div class="container">
+        <h2 class="inventory-heading">Inventory Management Using Barcodes</h2>
+        <div class="secondary-grid">
+          <div class="feature-card inventory-card">
+            <div class="inventory-mock" aria-hidden="true">
+              <table>
+                <thead>
+                  <tr><th>Item</th><th>SKU</th><th>Stock</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Headphones</td><td>SKU-001</td><td>150</td></tr>
+                  <tr><td>Mouse</td><td>SKU-002</td><td>34</td></tr>
+                  <tr><td>Charger</td><td>SKU-003</td><td>5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Scan to adjust counts, transfer stock, and reconcile discrepancies with full audit history.</p>
+            <ul>
+              <li>Real-time physical vs system counts</li>
+              <li>Transfer & adjustment logs</li>
+              <li>Low-stock & reorder triggers</li>
+              <li>Cycle counting support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="features alt process-cycle">
+      <div class="container">
+        <h2 class="cycle-title">Operational Cycle</h2>
+        <div class="cycle-wrapper">
+          <div class="cycle-ring">
+            <div class="cycle-item po">
+              <h3>Purchase Orders</h3>
+              <p>Create & receive POs; inject incoming stock.</p>
+            </div>
+            <div class="cycle-item so">
+              <h3>Sales Orders</h3>
+              <p>Reserve, pick, pack, ship; reduce stock.</p>
+            </div>
+            <div class="cycle-item access">
+              <h3>Role Access</h3>
+              <p>Granular permissions & audit trails.</p>
+            </div>
+            <div class="cycle-item reports">
+              <h3>Reports & Insights</h3>
+              <p>Velocity, aging, forecasting closes the loop.</p>
+            </div>
+            <div class="cycle-center">
+              <span>Inventory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="left">© 2025 InventoryPro. All rights reserved.</div>
+      <nav class="right links">
+        <a href="index.html">Home</a>
+        <span class="sep">·</span>
+        <a href="index.html#pricing">Pricing</a>
+        <span class="sep">·</span>
+        <a href="index.html#help">Help</a>
+        <span class="sep">·</span>
+        <a href="#" onclick="if (typeof showLoginModal==='function'){showLoginModal();} return false;">Login</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orders — Inventory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><a href="home.html">Inventory</a></div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="./inventory.html">Inventory</a>
+        <a href="orders.html" class="active">Orders</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div id="common-header" data-title="Orders"></div>
+
+      <section class="content">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h2 style="margin:0">Orders</h2>
+            <div>
+              <button id="openOrderModal" class="btn">+ New Order</button>
+            </div>
+          </div>
+
+          <table class="table" id="ordersTable">
+            <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>#1001</td><td>Jane Doe</td><td>2025-11-10</td><td>$120.00</td><td><span class="badge pending">Pending</span></td></tr>
+              <tr><td>#1000</td><td>Acme Corp</td><td>2025-11-09</td><td>$2,400.00</td><td><span class="badge confirmed">Confirmed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Order Modal -->
+        <div id="orderModal" class="modal" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-header">
+              <h3>Create Order</h3>
+              <button id="closeOrderModal" class="menu-btn">✕</button>
+            </div>
+            <div id="orderModalStatus" style="font-size:0.9rem;color:#b91c1c;margin:8px 0;display:none"></div>
+            <form id="orderForm">
+              <div class="form-row">
+                <label>Customer name</label>
+                <input type="text" name="customer_name" placeholder="Customer full name" />
+              </div>
+              <div class="form-row">
+                <label>Customer email</label>
+                <input type="email" name="customer_email" placeholder="name@example.com" />
+              </div>
+
+              <div class="form-row">
+                <label>Items</label>
+                <!-- Quick add: choose from products and click Add -->
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+                  <select id="quickAddSelect" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:transparent;color:var(--muted)">
+                    <option value="">-- Select product to add --</option>
+                  </select>
+                  <button id="quickAddBtn" type="button" class="btn secondary">Add</button>
+                </div>
+                <div id="orderItems">
+                  <!-- rows added dynamically -->
+                </div>
+                <div style="margin-top:8px">
+                  <button id="addItemBtn" type="button" class="btn secondary">+ Add item</button>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+                <button type="button" id="cancelOrderBtn" class="btn secondary">Cancel</button>
+                <button type="submit" class="btn">Create Order</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div id="orderBackdrop" class="modal-backdrop" aria-hidden="true"></div>
+
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="left">© 2025 InventoryPro. All rights reserved.</div>
+          <nav class="right links">
+            <a href="index.html">Home</a>
+            <span class="sep">·</span>
+            <a href="index.html#pricing">Pricing</a>
+            <span class="sep">·</span>
+            <a href="index.html#help">Help</a>
+            <span class="sep">·</span>
+            <a href="#" onclick="if (typeof showLoginModal==='function'){showLoginModal();} return false;">Login</a>
+          </nav>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

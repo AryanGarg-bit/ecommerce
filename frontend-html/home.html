@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventory Management — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><a href="index.html">Inventory</a></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="home.html" class="active">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="./inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div id="common-header" data-title="Dashboard"></div>
+
+      <section class="content">
+        <div class="cards">
+          <div class="card">
+            <h3>Total Products</h3>
+            <div class="stat" id="totalProductsStat">0</div>
+          </div>
+          <div class="card">
+            <h3>Low Stock</h3>
+            <div class="stat" id="lowStockStat">0</div>
+          </div>
+          <div class="card">
+            <h3>Pending Orders</h3>
+            <div class="stat" id="pendingOrdersStat">0</div>
+          </div>
+          <div class="card">
+            <h3>Total Revenue</h3>
+            <div class="stat" id="totalRevenueStat">$0.00</div>
+          </div>
+          <div class="card">
+            <h3>Estimated Profit</h3>
+            <div class="stat" id="estimatedProfitStat">$0.00</div>
+            <div style="font-size:0.85rem;color:var(--muted)">Assuming 30% margin</div>
+          </div>
+        </div>
+    
+        <div class="panel" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <h2 style="margin:0">Overview</h2>
+          <div>
+            <button id="syncLocalBtn" class="btn">Sync Local Data</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent Orders</h2>
+          <table class="table" id="recentOrdersTable">
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <!-- rows rendered by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="left">© 2025 InventoryPro. All rights reserved.</div>
+          <nav class="right links">
+            <a href="index.html">Home</a>
+            <span class="sep">·</span>
+            <a href="index.html#pricing">Pricing</a>
+            <span class="sep">·</span>
+            <a href="index.html#help">Help</a>
+            <span class="sep">·</span>
+            <a href="#" onclick="if (typeof showLoginModal==='function'){showLoginModal();} return false;">Login</a>
+          </nav>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

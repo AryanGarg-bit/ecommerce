@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login or Sign Up</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="landing-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo"><a href="index.html">Inventory<span class="accent">Pro</span></a></div>
+        <nav class="landing-nav">
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="orders.html">Orders</a>
+          <a href="inventory.html">Inventory</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:680px;padding:28px 20px">
+    <h1 style="margin:0 0 16px;color:#0f172a;font-size:1.7rem">Welcome</h1>
+    <p style="margin:0 0 18px;color:var(--muted)">Log in to continue to your dashboard, or create a new account. Data is stored locally in your browser.</p>
+
+    <div class="panel" id="authTabs" style="padding:0">
+      <div style="display:flex;border-bottom:1px solid rgba(15,23,42,0.06)">
+        <button id="tabLogin" class="btn secondary" style="border:0;border-radius:0;padding:12px 16px">Login</button>
+        <button id="tabSignup" class="btn secondary" style="border:0;border-radius:0;padding:12px 16px">Sign Up</button>
+      </div>
+      <div style="padding:18px">
+        <form id="loginFormLocal" style="display:none">
+          <div class="form-row">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+          <div class="form-row">
+            <label>Password</label>
+            <input type="password" name="password" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button type="submit" class="btn">Login</button>
+          </div>
+        </form>
+
+        <form id="signupFormLocal" style="display:none">
+          <div class="form-row">
+            <label>Name</label>
+            <input type="text" name="name" required />
+          </div>
+          <div class="form-row">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+          <div class="form-row">
+            <label>Password</label>
+            <input type="password" name="password" minlength="6" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button type="submit" class="btn">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="left">© 2025 InventoryPro. All rights reserved.</div>
+      <nav class="right links">
+        <a href="index.html">Home</a>
+        <span class="sep">·</span>
+        <a href="index.html#help">Help</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Simple tabs
+    const loginTabBtn = document.getElementById('tabLogin');
+    const signupTabBtn = document.getElementById('tabSignup');
+    const loginForm = document.getElementById('loginFormLocal');
+    const signupForm = document.getElementById('signupFormLocal');
+    function selectTab(which){
+      if (which === 'login') { loginForm.style.display='block'; signupForm.style.display='none'; }
+      else { loginForm.style.display='none'; signupForm.style.display='block'; }
+      loginTabBtn.classList.toggle('secondary', which !== 'login');
+      signupTabBtn.classList.toggle('secondary', which !== 'signup');
+    }
+    // Default tab: show login if there are users; else signup
+    try {
+      const users = JSON.parse(localStorage.getItem('users')||'[]');
+      selectTab(users.length ? 'login' : 'signup');
+    } catch { selectTab('signup'); }
+
+    loginTabBtn.addEventListener('click', () => selectTab('login'));
+    signupTabBtn.addEventListener('click', () => selectTab('signup'));
+
+    // Handle login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(loginForm);
+      try {
+        await loginLocal({ email: fd.get('email'), password: fd.get('password') });
+        const params = new URLSearchParams(location.search);
+        const redirect = params.get('redirect') || 'home.html';
+        location.replace(redirect);
+      } catch (err) {
+        showToast(err.message || 'Login failed', 'error');
+      }
+    });
+
+    // Handle signup
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(signupForm);
+      try {
+        await signupLocal({ name: fd.get('name'), email: fd.get('email'), password: fd.get('password') });
+        const params = new URLSearchParams(location.search);
+        const redirect = params.get('redirect') || 'home.html';
+        location.replace(redirect);
+      } catch (err) {
+        showToast(err.message || 'Sign up failed', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

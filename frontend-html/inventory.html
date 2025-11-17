@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventory — Inventory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><a href="home.html">Inventory</a></div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="./inventory.html" class="active">Inventory</a>
+        <a href="orders.html">Orders</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div id="common-header" data-title="Inventory"></div>
+
+      <section class="content">
+        <div class="panel">
+          <h2>Stock Overview</h2>
+          <table class="table">
+            <thead><tr><th>Product</th><th>Warehouse</th><th>Available</th><th>Reserved</th><th>Reorder Level</th></tr></thead>
+            <tbody>
+              <tr><td>Bluetooth Headphones</td><td>WH-A</td><td>150</td><td>2</td><td>20</td></tr>
+              <tr><td>Wireless Mouse</td><td>WH-A</td><td>34</td><td>0</td><td>10</td></tr>
+              <tr class="low"><td>USB-C Charger</td><td>WH-B</td><td>5</td><td>1</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="left">© 2025 InventoryPro. All rights reserved.</div>
+          <nav class="right links">
+            <a href="index.html">Home</a>
+            <span class="sep">·</span>
+            <a href="index.html#pricing">Pricing</a>
+            <span class="sep">·</span>
+            <a href="index.html#help">Help</a>
+            <span class="sep">·</span>
+            <a href="#" onclick="if (typeof showLoginModal==='function'){showLoginModal();} return false;">Login</a>
+          </nav>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
